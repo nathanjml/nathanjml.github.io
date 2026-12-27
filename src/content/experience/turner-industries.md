@@ -28,6 +28,6 @@ My team was primarily responsible for building new solutions sponsored by member
 
 We worked directly with key stakeholders of every project. One of our team responsibilities included appropriately budgeting the project timeline and managing scope. Learning to balance user feedback, project timelines, and technical debt was a skillset that I honed at my tenure here.
 
-## How I worked
+## Collaboration
 
 I worked in a small team of three other developers, one project manager, and one scrum master for the majority of my time here. Sometimes, for larger initiatives, we worked briefly with other internal development teams.

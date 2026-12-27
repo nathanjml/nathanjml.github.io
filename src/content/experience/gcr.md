@@ -18,6 +18,6 @@ GCR, Inc. is a data management and compliance software firm. I worked part time 
 
 This was my first time working with a team in a professional environment. I learned many critical skills that comes with working with others, including organization and how to efficiently use developer tools like git. I implemented technical tasks from a team task board and participated in code reviews with senior engineers.
 
-## How I worked
+## Collaboration
 
 I was the only intern on a team with other full-time engineers. Much of my time was spent learning, implementing trivial tasks, documentation, and R&D.
