@@ -5,7 +5,6 @@ location: "Baton Rouge, LA"
 dates: "Oct 2023 – Present"
 order: 1
 stack: ["React", "Blazor", "C#/.NET", "PostgreSQL", "Docker", "Azure"]
-# Shown on the home page row.
 summary: >-
   I lead the work that connects Paystar's payments platform to its clients' billing systems: about 100 integrations so far, covering millions of customer accounts. I also build the internal tools the team uses to onboard clients and move their data, and I mentor two junior developers.
 ---
@@ -28,6 +27,6 @@ Onboarding clients often requires the transfer of API secrets, setting up enviro
 
 I process and aggregate data related to integrations, including time to onboard, tracking new integrations, and some support metrics.
 
-## How I worked
+## Collaboration
 
 I work in a small team, reporting to our CTO and distributing work to other engineers that build and maintain other core systems. 

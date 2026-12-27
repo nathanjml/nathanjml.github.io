@@ -4,7 +4,7 @@ order: 2
 # One line: shown under the name on the card and on this page.
 tagline: "A micro-SaaS developed for the waste management industry."
 # Two or three sentences: shown on the home page card.
-summary: "Motorhawk is a CMMS and procurement module designed to serve the complex needs of the waste management and disposal industry. This product is prized for its ease of use, AI-vision invoice parsing, and quality of life features that many other similar products lack."
+summary: "Motorhawk is a CMMS and procurement system designed to serve the complex needs of the waste management and disposal industry. This product is prized for its ease of use, AI-vision invoice parsing, and quality of life features that many other similar products lack."
 role: "OWNER / FOUNDER"
 timeline: "2024 - PRESENT"
 status: "1-5 CLIENTS"
@@ -38,11 +38,7 @@ Motorhawk is a platform that delivers software to aid waste management operators
 
 ## What I built
 
-I designed, built, and iterated over the entire platform. 
-
-## How it works
-
-
+I designed, built, and iterated over the entire platform. I worked closely with industry leaders to carefully build working features that addressed actual problems. 
 
 ## What I learned
 
