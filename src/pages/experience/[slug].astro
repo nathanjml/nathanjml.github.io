@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+
+import { BackLink, PageNav } from '../../components/PageNav';
+import { RoleHeader } from '../../components/RoleHeader';
+import Base from '../../layouts/Base.astro';
+
+// One page per Markdown file in src/content/experience/.
+export async function getStaticPaths() {
+  const roles = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+
+  return roles.map((entry, index) => {
+    const isLast = index === roles.length - 1;
+    const next = roles[isLast ? 0 : index + 1]!;
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        next: {
+          href: `/experience/${next.id}/`,
+          label: `${isLast ? 'Latest role' : 'Previous role'}: ${next.data.company}`,
+        },
+      },
+    };
+  });
+}
+
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const { title, company, location, dates, stack, summary } = entry.data;
+---
+
+<Base title={`${title} at ${company}`} description={summary}>
+  <BackLink href="/#experience" label="All experience" />
+  <RoleHeader dates={dates} title={title} company={company} location={location} stack={stack} />
+
+  <div class="detail-body">
+    <Content />
+  </div>
+
+  <PageNav next={next} />
+</Base>

@@ -1,0 +1,89 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+
+import { profile } from '../data/resume';
+
+interface Props {
+  /** Page title, shown in the browser tab. */
+  title?: string;
+  /** One or two sentences for search results and link previews. */
+  description?: string;
+}
+
+const { title, description = profile.summary } = Astro.props;
+const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.title}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const navLinks = [
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body class="border-t-[6px] border-accent">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to content
+    </a>
+
+    <div class="mx-auto max-w-[1120px] px-6 sm:px-8">
+      <header>
+        <nav aria-label="Main" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-5">
+          <a href="/" class="py-3 font-display text-lg font-extrabold transition-colors hover:text-accent">
+            {profile.name}
+          </a>
+          <ul class="-mx-3.5 flex flex-wrap items-center gap-1 text-[15px] font-medium sm:mx-0">
+            {
+              navLinks.map((link) => (
+                <li>
+                  <a href={link.href} class="block px-3.5 py-3 text-muted transition-colors hover:text-accent">
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main">
+        <slot />
+      </main>
+
+      <footer class="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-line py-8 text-[15px] text-muted">
+        <p>© {new Date().getFullYear()} {profile.name}</p>
+        <p>Built with Astro and React</p>
+      </footer>
+    </div>
+
+    <script is:inline>
+      // Joins the two halves of the email address (see EmailLink.tsx).
+      for (const element of document.querySelectorAll('[data-email-user]')) {
+        const address = element.dataset.emailUser + '@' + element.dataset.emailDomain;
+        if (element instanceof HTMLAnchorElement) element.href = 'mailto:' + address;
+        if ('emailText' in element.dataset) element.textContent = address;
+      }
+    </script>
+  </body>
+</html>

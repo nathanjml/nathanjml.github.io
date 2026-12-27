@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+
+import { Contact } from '../components/Contact';
+import { ExperienceRow } from '../components/ExperienceRow';
+import { Hero, type Fact } from '../components/Hero';
+import { ProjectCard } from '../components/ProjectCard';
+import { Skills } from '../components/Skills';
+import { copy, profile, skills } from '../data/resume';
+import Base from '../layouts/Base.astro';
+import { toPicture } from '../lib/images';
+
+const roles = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const cards = await Promise.all(
+  projects.map(async (project) => ({
+    id: project.id,
+    data: project.data,
+    cover: project.data.cover ? await toPicture(project.data.cover, 1100) : undefined,
+  })),
+);
+
+const current = roles[0];
+const projectNames = new Intl.ListFormat('en', { type: 'conjunction' }).format(projects.map((p) => p.data.name));
+
+const facts: Fact[] = [
+  ...(current ? [{ label: 'Currently', value: `${current.data.title} at ${current.data.company}` }] : []),
+  { label: 'Experience', value: profile.experience },
+  { label: 'Core stack', value: profile.coreStack.join(', ') },
+  ...(projects.length > 0 ? [{ label: 'Personal projects', value: projectNames }] : []),
+  { label: 'Based in', value: profile.location },
+  { label: 'Education', value: profile.education },
+];
+
+const sectionHeading = 'font-display text-[2rem] font-extrabold tracking-[-0.02em]';
+---
+
+<Base>
+  <Hero
+    name={profile.name}
+    title={profile.title}
+    summary={profile.summary}
+    email={profile.email}
+    resumePdf={profile.resumePdf}
+    github={profile.github}
+    linkedin={profile.linkedin}
+    facts={facts}
+  />
+
+  <section id="experience" aria-labelledby="experience-heading" class="pb-18">
+    <h2 id="experience-heading" class:list={[sectionHeading, 'mb-6']}>Experience</h2>
+    {
+      roles.map((role) => (
+        <ExperienceRow
+          href={`/experience/${role.id}/`}
+          dates={role.data.dates}
+          title={role.data.title}
+          company={role.data.company}
+          location={role.data.location}
+          summary={role.data.summary}
+          stack={role.data.stack}
+        />
+      ))
+    }
+  </section>
+
+  <section id="projects" aria-labelledby="projects-heading" class="pb-24">
+    <h2 id="projects-heading" class:list={[sectionHeading, 'mb-2']}>Personal projects</h2>
+    <p class="mb-7 text-[17px] leading-[1.6] text-body">{copy.projectsIntro}</p>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-6">
+      {
+        cards.map((card) => (
+          <ProjectCard
+            href={`/projects/${card.id}/`}
+            name={card.data.name}
+            tagline={card.data.tagline}
+            summary={card.data.summary}
+            stack={card.data.stack}
+            cover={card.cover}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-heading" class="pb-18">
+    <h2 id="skills-heading" class:list={[sectionHeading, 'mb-6']}>Skills</h2>
+    <Skills groups={skills} />
+  </section>
+
+  <section id="contact" aria-labelledby="contact-heading" class="pb-24">
+    <h2 id="contact-heading" class:list={[sectionHeading, 'mb-6']}>Contact</h2>
+    <Contact intro={copy.contactIntro} email={profile.email} github={profile.github} linkedin={profile.linkedin} />
+  </section>
+</Base>

@@ -1,0 +1,93 @@
+---
+import { Icon } from './Icon';
+
+const button =
+  'flex size-11 flex-none items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-150 hover:bg-white/25 focus-visible:outline-white motion-reduce:transition-none';
+---
+
+<dialog
+  id="lightbox"
+  aria-label="Screenshot, larger view"
+  class="lightbox fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-white backdrop:bg-ink/95 open:flex open:flex-col"
+>
+  <div class="flex flex-none items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <p data-lightbox-counter class="text-[15px] font-medium text-white/80"></p>
+    <button type="button" data-lightbox-close aria-label="Close" class={button}>
+      <Icon name="close" />
+    </button>
+  </div>
+
+  <!-- A click on the empty space around the image closes the view. -->
+  <div data-lightbox-stage class="flex min-h-0 flex-1 items-center justify-center px-3 sm:px-6">
+    <img
+      alt=""
+      decoding="async"
+      class="h-auto max-h-[calc(100dvh-9.5rem)] w-auto max-w-full rounded-lg bg-white/5 object-contain shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)]"
+    />
+  </div>
+
+  <div class="flex flex-none items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <button type="button" data-lightbox-previous aria-label="Previous screenshot" class={button}>
+      <Icon name="arrowLeft" />
+    </button>
+    <p data-lightbox-caption class="min-w-0 text-center text-[15px] leading-[1.5] text-white/90"></p>
+    <button type="button" data-lightbox-next aria-label="Next screenshot" class={button}>
+      <Icon name="arrowRight" />
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#lightbox');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')];
+
+  if (dialog && links.length > 0) {
+    const image = dialog.querySelector('img')!;
+    const stage = dialog.querySelector<HTMLElement>('[data-lightbox-stage]')!;
+    const counter = dialog.querySelector<HTMLElement>('[data-lightbox-counter]')!;
+    const caption = dialog.querySelector<HTMLElement>('[data-lightbox-caption]')!;
+    const previous = dialog.querySelector<HTMLButtonElement>('[data-lightbox-previous]')!;
+    const next = dialog.querySelector<HTMLButtonElement>('[data-lightbox-next]')!;
+    let current = 0;
+
+    /** Shows screenshot number `index`, wrapping around at either end. */
+    const show = (index: number) => {
+      current = (index + links.length) % links.length;
+      const link = links[current]!;
+      image.width = Number(link.dataset.width);
+      image.height = Number(link.dataset.height);
+      image.alt = link.querySelector('img')?.alt ?? '';
+      image.src = link.href;
+      counter.textContent = `${current + 1} / ${links.length}`;
+      caption.textContent = link.dataset.caption ?? '';
+    };
+
+    links.forEach((link, index) => {
+      link.addEventListener('click', (event) => {
+        // Ctrl, Cmd or Shift with a click still opens the image in a new tab or window.
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        show(index);
+        dialog.showModal();
+      });
+      // Start loading the large image as soon as the pointer is on the small one.
+      link.addEventListener('pointerenter', () => (new Image().src = link.href), { once: true });
+    });
+
+    // With one screenshot there is nothing to step through.
+    previous.hidden = next.hidden = counter.hidden = links.length < 2;
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    dialog.querySelector('[data-lightbox-close]')!.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || event.target === stage) dialog.close();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (links.length < 2) return;
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    // Esc closes it and focus returns to the small screenshot: the browser does both.
+  }
+</script>

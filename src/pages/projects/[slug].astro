@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+
+import { Gallery } from '../../components/Gallery';
+import Lightbox from '../../components/Lightbox.astro';
+import { BackLink, PageNav } from '../../components/PageNav';
+import { ProjectHeader } from '../../components/ProjectHeader';
+import { Screenshot } from '../../components/Screenshot';
+import Base from '../../layouts/Base.astro';
+import { toPicture } from '../../lib/images';
+
+// One page per Markdown file in src/content/projects/.
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+  return projects.map((entry, index) => {
+    const next = projects[(index + 1) % projects.length]!;
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        // With a single project there is no "next" one to link to.
+        next: next.id === entry.id ? undefined : { href: `/projects/${next.id}/`, label: `Next project: ${next.data.name}` },
+      },
+    };
+  });
+}
+
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const { name, tagline, summary, role, timeline, status, link, stack } = entry.data;
+
+const cover = entry.data.cover ? await toPicture(entry.data.cover, 2112) : undefined;
+const gallery = await Promise.all(
+  entry.data.gallery.map(async (item) => ({
+    picture: await toPicture(item, 900),
+    // Opened by clicking the small one; wide enough to stay sharp on a large screen.
+    full: await toPicture(item, 2000),
+    caption: item.caption,
+  })),
+);
+---
+
+<Base title={name} description={summary}>
+  <BackLink href="/#projects" label="All projects" />
+  <ProjectHeader name={name} tagline={tagline} role={role} timeline={timeline} status={status} link={link} stack={stack} />
+
+  <Screenshot
+    picture={cover}
+    placeholder={`Main ${name} screenshot`}
+    ratio="16/9"
+    eager
+    className="mb-14 rounded-2xl border border-line"
+  />
+
+  <div class="detail-body">
+    <Content />
+  </div>
+
+  <Gallery items={gallery} />
+  {gallery.length > 0 && <Lightbox />}
+
+  <PageNav next={next ?? { href: '/#projects', label: 'All projects' }} />
+</Base>
