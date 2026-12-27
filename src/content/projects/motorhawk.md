@@ -38,11 +38,7 @@ Motorhawk is a platform that delivers software to aid waste management operators
 
 ## What I built
 
-I designed, built, and iterated over the entire platform. 
-
-## How it works
-
-
+I designed, built, and iterated over the entire platform. I worked closely with industry leaders to carefully build working features that addressed actual problems. 
 
 ## What I learned
 
