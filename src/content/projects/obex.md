@@ -27,7 +27,7 @@ The idea for Obex was conceived when LastPass reported multiple data breaches in
 
 ## How it works
 
-Obex works by encrypting everything locally on the device or devices that you install the app on. A central server handles syncing and password history by only storing the ciphers in a small Sqllite database. Tailscale ensures my network remains secure and only authorized devices are allowed access. A browser extension handles auto-fill and password generation.
+Obex works by encrypting everything locally on the device or devices that you install the app on. A central server handles syncing and password history by only storing the ciphers in a small SQLite database. Tailscale ensures my network remains secure and only authorized devices are allowed access. A browser extension handles auto-fill and password generation.
 
 ## What I learned
 
