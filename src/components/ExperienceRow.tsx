@@ -32,7 +32,7 @@ export function ExperienceRow({ href, dates, title, company, location, summary, 
       </div>
 
       <span className="inline-flex flex-none items-center gap-2 self-center py-2.5 text-[15px] font-semibold text-muted transition-colors duration-200 group-hover:text-accent motion-reduce:transition-none">
-        View role
+        View details
         <Icon
           name="arrowRight"
           className="transition-transform duration-200 group-hover:translate-x-[5px] motion-reduce:transform-none motion-reduce:transition-none"
