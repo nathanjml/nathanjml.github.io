@@ -28,12 +28,12 @@ export function ProjectCard({ href, name, tagline, summary, stack, cover }: Proj
         />
       </div>
 
-      <div className="flex flex-col gap-2.5 p-7">
+      <div className="flex flex-1 flex-col gap-2.5 p-7">
         <div className="flex items-center justify-between gap-4">
-          <h3 className="font-display text-[26px] leading-[1.2] font-extrabold tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent motion-reduce:transition-none">
+          <h3 className="font-display text-xl leading-[1.2] font-extrabold tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent motion-reduce:transition-none">
             {name}
           </h3>
-          <span className="inline-flex flex-none items-center gap-2 text-[15px] font-semibold text-muted transition-colors duration-200 group-hover:text-accent motion-reduce:transition-none">
+          <span className="inline-flex flex-none items-center gap-2 text-sm font-semibold text-accent">
             View project
             <Icon
               name="arrowRight"
@@ -41,9 +41,9 @@ export function ProjectCard({ href, name, tagline, summary, stack, cover }: Proj
             />
           </span>
         </div>
-        <p className="text-base font-medium text-accent">{tagline}</p>
-        <p className="text-[17px] leading-[1.6] text-body">{summary}</p>
-        <Chips items={stack} label="Technologies used" className="pt-1.5" />
+        <p className="text-base font-medium text-ink">{tagline}</p>
+        <p className="text-base leading-[1.6] text-body">{summary}</p>
+        <Chips items={stack} label="Technologies used" className="mt-auto pt-1.5" />
       </div>
     </a>
   );

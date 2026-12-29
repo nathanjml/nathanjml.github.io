@@ -21,19 +21,13 @@ const cards = await Promise.all(
   })),
 );
 
-const current = roles[0];
-const projectNames = new Intl.ListFormat('en', { type: 'conjunction' }).format(projects.map((p) => p.data.name));
-
 const facts: Fact[] = [
-  ...(current ? [{ label: 'Currently', value: `${current.data.title} at ${current.data.company}` }] : []),
-  { label: 'Experience', value: profile.experience },
   { label: 'Core stack', value: profile.coreStack.join(', ') },
-  ...(projects.length > 0 ? [{ label: 'Personal projects', value: projectNames }] : []),
   { label: 'Based in', value: profile.location },
   { label: 'Education', value: profile.education },
 ];
 
-const sectionHeading = 'font-display text-[2rem] font-extrabold tracking-[-0.02em]';
+const sectionHeading = 'font-display text-2xl font-extrabold tracking-[-0.02em]';
 ---
 
 <Base>
@@ -48,7 +42,7 @@ const sectionHeading = 'font-display text-[2rem] font-extrabold tracking-[-0.02e
     facts={facts}
   />
 
-  <section id="experience" aria-labelledby="experience-heading" class="pb-18">
+  <section id="experience" aria-labelledby="experience-heading" class="pb-9 sm:pb-18">
     <h2 id="experience-heading" class:list={[sectionHeading, 'mb-6']}>Experience</h2>
     {
       roles.map((role) => (
@@ -65,9 +59,9 @@ const sectionHeading = 'font-display text-[2rem] font-extrabold tracking-[-0.02e
     }
   </section>
 
-  <section id="projects" aria-labelledby="projects-heading" class="pb-24">
+  <section id="projects" aria-labelledby="projects-heading" class="pb-16 sm:pb-24">
     <h2 id="projects-heading" class:list={[sectionHeading, 'mb-2']}>Personal projects</h2>
-    <p class="mb-7 text-[17px] leading-[1.6] text-body">{copy.projectsIntro}</p>
+    <p class="mb-7 text-base leading-[1.6] text-body">{copy.projectsIntro}</p>
     <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-6">
       {
         cards.map((card) => (
@@ -84,13 +78,13 @@ const sectionHeading = 'font-display text-[2rem] font-extrabold tracking-[-0.02e
     </div>
   </section>
 
-  <section id="skills" aria-labelledby="skills-heading" class="pb-18">
+  <section id="skills" aria-labelledby="skills-heading" class="pb-16 sm:pb-24">
     <h2 id="skills-heading" class:list={[sectionHeading, 'mb-6']}>Skills</h2>
     <Skills groups={skills} />
   </section>
 
-  <section id="contact" aria-labelledby="contact-heading" class="pb-24">
-    <h2 id="contact-heading" class:list={[sectionHeading, 'mb-6']}>Contact</h2>
+  <section id="contact" aria-labelledby="contact-heading" class="pb-16 sm:pb-24">
+    <h2 id="contact-heading" class:list={[sectionHeading, 'mb-2']}>Contact</h2>
     <Contact intro={copy.contactIntro} email={profile.email} github={profile.github} linkedin={profile.linkedin} />
   </section>
 </Base>

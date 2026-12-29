@@ -1,5 +1,6 @@
 import { EmailLink } from './EmailLink';
 import { Icon } from './Icon';
+import { ProfileLinks } from './ProfileLinks';
 
 interface ContactProps {
   intro: string;
@@ -9,14 +10,11 @@ interface ContactProps {
   linkedin: string;
 }
 
-const outlineButton =
-  'inline-flex items-center rounded-[10px] border border-line-strong px-[23px] py-3.5 text-base font-semibold transition-colors hover:border-accent hover:text-accent';
-
 /** Last section of the home page: the ways to get in touch. */
 export function Contact({ intro, email, github, linkedin }: ContactProps) {
   return (
-    <div className="flex flex-col gap-6 border-t border-line pt-7">
-      <p className="max-w-[44rem] text-[17px] leading-[1.6] text-body">{intro}</p>
+    <div className="flex flex-col gap-6">
+      <p className="max-w-[44rem] text-base leading-[1.6] text-body">{intro}</p>
 
       <div className="flex flex-wrap items-center gap-3">
         <EmailLink
@@ -26,18 +24,11 @@ export function Contact({ intro, email, github, linkedin }: ContactProps) {
           <Icon name="mail" />
           Email me
         </EmailLink>
-        {linkedin && (
-          <a href={linkedin} className={outlineButton}>
-            LinkedIn
-          </a>
-        )}
-        <a href={github} className={outlineButton}>
-          GitHub
-        </a>
+        <ProfileLinks github={github} linkedin={linkedin} />
       </div>
 
       {/* The layout's script replaces this with the real address. */}
-      <p className="text-[15px] text-muted" data-email-text data-email-user={email.user} data-email-domain={email.domain}>
+      <p className="text-sm text-muted" data-email-text data-email-user={email.user} data-email-domain={email.domain}>
         {email.user} [at] {email.domain}
       </p>
     </div>

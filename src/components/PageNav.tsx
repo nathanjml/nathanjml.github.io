@@ -15,7 +15,7 @@ export function BackLink({ href, label }: BackLinkProps) {
   return (
     <a
       href={href}
-      className="group mt-6 inline-flex items-center gap-2 py-3 text-[15px] font-semibold text-muted transition-colors hover:text-accent"
+      className="group mt-6 inline-flex items-center gap-2 py-3 text-sm font-semibold text-muted transition-colors hover:text-accent"
     >
       <Icon name="arrowLeft" className={arrowBack} />
       {label}
@@ -30,7 +30,7 @@ interface PageNavProps {
 /** Bottom of a role or project page: back to the home page, or on to the next one. */
 export function PageNav({ next }: PageNavProps) {
   return (
-    <nav aria-label="More pages" className="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-line pt-7 pb-22">
+    <nav aria-label="More pages" className="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-line pt-7 pb-14 sm:pb-22">
       <a
         href="/"
         className="group inline-flex items-center gap-2 py-3 text-base font-semibold text-body transition-colors hover:text-accent"

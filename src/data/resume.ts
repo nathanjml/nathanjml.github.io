@@ -32,15 +32,15 @@ export const skills: SkillGroup[] = [
   { label: 'Languages', items: ['JavaScript', 'TypeScript', 'C#', 'Rust', 'SQL'] },
   { label: 'Front end', items: ['React', 'React Native', 'Blazor'] },
   {
-    label: 'Back-end & Data',
+    label: 'Back end & data',
     items: ['.NET / .NET Core', 'EF Core', 'GraphQL', 'PostgreSQL', 'SQL Server', 'Microservice Architecture', 'Control Plane Architecture', 'API Integrations', 'Multi-Tenant SaaS'],
   },
   {
-    label: 'Miscelleanous',
+    label: 'Miscellaneous',
     items: ['Docker', 'Azure Function Apps', 'Azure DevOps', 'Azure Event Hubs','GitHub CI/CD', 'Linux', 'Tailscale' ],
   },
   {
-    label: 'Agentic Tools',
+    label: 'Agentic tools',
     items: ['Claude Code']
   },
   { label: 'Process', items: ['Agile / Scrum', 'PSM I', 'PSD I'] },
