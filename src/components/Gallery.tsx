@@ -29,8 +29,8 @@ export function Gallery({ items, placeholders = 3 }: GalleryProps) {
     : 'grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))]';
 
   return (
-    <section className="grid grid-cols-1 border-t border-line py-10 md:grid-cols-[250px_minmax(0,1fr)]">
-      <h2 className="pb-4 font-display text-2xl leading-[1.3] font-extrabold tracking-[-0.02em] md:pr-10 md:pb-0">
+    <section className="grid grid-cols-1 border-t border-line py-8 md:grid-cols-[250px_minmax(0,1fr)] md:py-10">
+      <h2 className="pb-4 font-display text-xl leading-[1.3] font-extrabold tracking-[-0.02em] md:pr-10 md:pb-0">
         Screenshots
       </h2>
       <div className={`grid ${columns} gap-5`}>
@@ -55,13 +55,13 @@ export function Gallery({ items, placeholders = 3 }: GalleryProps) {
                 <Icon name="expand" />
               </span>
             </a>
-            {item.caption && <figcaption className="text-[15px] leading-[1.5] text-muted">{item.caption}</figcaption>}
+            {item.caption && <figcaption className="text-sm leading-[1.5] text-muted">{item.caption}</figcaption>}
           </figure>
         ))}
         {slots.map((number) => (
           <figure key={number} className="flex flex-col gap-2.5">
             <Screenshot placeholder={`Screenshot ${number}`} ratio="4/3" className="rounded-xl" />
-            <figcaption className="text-[15px] leading-[1.5] text-muted">{`[CAPTION ${number}]`}</figcaption>
+            <figcaption className="text-sm leading-[1.5] text-muted">{`[CAPTION ${number}]`}</figcaption>
           </figure>
         ))}
       </div>

@@ -10,7 +10,7 @@ interface ProjectHeaderProps {
   stack: readonly string[];
 }
 
-const term = 'text-[13px] font-semibold tracking-[0.06em] text-muted uppercase';
+const term = 'text-xs font-semibold tracking-[0.06em] text-muted uppercase';
 const detail = 'text-base leading-[1.45] font-medium';
 
 /** Top of a project page: name, one-line description and the key facts. */
@@ -23,9 +23,9 @@ export function ProjectHeader({ name, tagline, role, timeline, status, link, sta
 
   return (
     <header className="flex flex-col gap-4 pt-4 pb-10">
-      <p className="text-[17px] font-semibold text-accent">Personal project</p>
-      <h1 className="font-display text-[3rem] leading-none font-extrabold tracking-[-0.035em] sm:text-[4rem]">{name}</h1>
-      <p className="max-w-[44rem] text-[21px] leading-[1.55] text-body">{tagline}</p>
+      <p className="text-base font-semibold text-accent">Personal project</p>
+      <h1 className="font-display text-3xl leading-none font-extrabold tracking-[-0.035em] sm:text-4xl">{name}</h1>
+      <p className="max-w-[44rem] text-lg leading-[1.55] text-body">{tagline}</p>
 
       <dl className="flex flex-wrap gap-x-14 gap-y-5 pt-4">
         {facts.map((fact) => (

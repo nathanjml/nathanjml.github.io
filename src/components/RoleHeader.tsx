@@ -13,10 +13,10 @@ export function RoleHeader({ dates, title, company, location, stack }: RoleHeade
   return (
     <header className="flex flex-col gap-3.5 pt-4 pb-12">
       <p className="text-base font-medium text-muted">{dates}</p>
-      <h1 className="font-display text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.03em] sm:text-[3.5rem]">
+      <h1 className="font-display text-3xl leading-[1.05] font-extrabold tracking-[-0.03em] sm:text-4xl">
         {title}
       </h1>
-      <p className="text-xl font-medium text-accent">
+      <p className="text-lg font-medium text-ink">
         {`${company} · ${location}`}
       </p>
       <Chips items={stack} label="Technologies used" className="pt-2" />

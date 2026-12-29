@@ -12,7 +12,7 @@ export function Chips({ items, label, className = '' }: ChipsProps) {
   return (
     <ul aria-label={label} className={`flex flex-wrap gap-2 ${className}`}>
       {items.map((item) => (
-        <li key={item} className="rounded-full bg-chip px-3 py-1.5 text-[13px] font-medium text-body">
+        <li key={item} className="rounded-full bg-chip px-3 py-1.5 text-xs font-medium text-body">
           {item}
         </li>
       ))}

@@ -23,7 +23,7 @@ export function Screenshot({ picture, placeholder, ratio, eager = false, classNa
     return (
       <div
         data-placeholder="screenshot"
-        className={`flex ${ratios[ratio]} w-full items-center justify-center bg-shot px-4 text-center text-[15px] font-semibold text-muted ${className}`}
+        className={`flex ${ratios[ratio]} w-full items-center justify-center bg-shot px-4 text-center text-sm font-semibold text-body ${className}`}
       >
         {placeholder}
       </div>

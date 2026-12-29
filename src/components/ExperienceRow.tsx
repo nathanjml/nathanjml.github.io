@@ -18,20 +18,20 @@ export function ExperienceRow({ href, dates, title, company, location, summary, 
       href={href}
       className="group flex flex-wrap gap-x-10 gap-y-2 border-t border-line py-7 transition-[background-color,box-shadow] duration-200 hover:bg-surface hover:shadow-[-20px_0_0_var(--color-surface),20px_0_0_var(--color-surface)] motion-reduce:transition-none"
     >
-      <p className="flex-[0_0_170px] pt-[3px] text-[15px] font-medium text-muted">{dates}</p>
+      <p className="flex-[0_0_170px] pt-[3px] text-sm font-medium text-muted">{dates}</p>
 
       <div className="flex min-w-0 flex-[999_1_420px] flex-col gap-2.5">
-        <h3 className="text-[21px] leading-[1.3] font-semibold transition-colors duration-200 group-hover:text-accent motion-reduce:transition-none">
+        <h3 className="text-lg leading-[1.3] font-semibold transition-colors duration-200 group-hover:text-accent motion-reduce:transition-none">
           {title}
         </h3>
-        <p className="text-base font-medium text-accent">
+        <p className="text-base font-medium text-ink">
           {`${company} · ${location}`}
         </p>
-        <p className="max-w-[44rem] text-[17px] leading-[1.6] text-body">{summary}</p>
+        <p className="max-w-[44rem] text-base leading-[1.6] text-body">{summary}</p>
         <Chips items={stack} label="Technologies used" className="pt-1" />
       </div>
 
-      <span className="inline-flex flex-none items-center gap-2 self-center py-2.5 text-[15px] font-semibold text-muted transition-colors duration-200 group-hover:text-accent motion-reduce:transition-none">
+      <span className="inline-flex flex-none items-center gap-2 self-center py-2.5 text-sm font-semibold text-accent">
         View details
         <Icon
           name="arrowRight"
