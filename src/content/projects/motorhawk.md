@@ -5,9 +5,9 @@ order: 2
 tagline: "A micro-SaaS developed for the waste management industry."
 # Two or three sentences: shown on the home page card.
 summary: "Motorhawk is a CMMS and procurement system designed to serve the complex needs of the waste management and disposal industry. This product is praised for its ease of use, AI-vision invoice parsing, and quality of life features that many other similar products lack."
-role: "OWNER / FOUNDER"
-timeline: "2024 - PRESENT"
-status: "1-5 CLIENTS"
+role: "Owner / Founder"
+timeline: "2024 – Present"
+status: "1-5 clients"
 stack: [".NET", "React", "PostgreSQL", "Azure"]
 
 # Optional link to the code or a live site. Remove the "# " to use it.

@@ -3,9 +3,9 @@ name: "Obex"
 order: 1
 tagline: "A secure self-hosted password and secure document manager"
 summary: "/ˈoʊ.bɛks/ — Latin for 'barrier'. Obex is a personal password manager built from scratch with Rust and Flutter. It replaces conventional password managers like Bitwarden or 1Password. It currently runs on Linux, Windows, and Android OS."
-role: "OWNER"
-timeline: "2025 – PRESENT"
-status: "IN USE"
+role: "Owner"
+timeline: "2025 – Present"
+status: "In use"
 stack: ["Rust", "Flutter", "SQLite", "Tailscale"]
 cover:
   src: ./obex/cover.png
